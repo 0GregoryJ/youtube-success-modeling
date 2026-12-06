@@ -13,3 +13,5 @@ seaborn==0.13.2
 joblib==1.6.0
 ipykernel==7.4.0
 matplotlib==3.11.2
+papermill==2.7.0
+tensorflow==2.22.0

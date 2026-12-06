@@ -4,8 +4,8 @@ with comments_by_video as (
         VideoID as video_id,
         VideoTitle as video_title,
         avg(case
-            when Sentiment = 'Positive' then 1
-            when Sentiment = 'Negative' then -1
+            when nlp_sentiment = 'Positive' then 1
+            when nlp_sentiment = 'Negative' then -1
             else 0
         end) as avg_comment_sentiment,
         CategoryID as category_id
@@ -30,7 +30,7 @@ including_stats as (
     join video_stats s on c.video_id = s.VideoID
 ),
 
-including_sucess_score as (
+including_success_score as (
     select
         *,
         100 * (
@@ -60,7 +60,7 @@ including_title_engineered_features as (
         s.joy_score,
         s.sadness_score,
         s.surprise_score
-    from including_sucess_score i
+    from including_success_score i
     join video_title_styles s USING(video_id)
 ),
 

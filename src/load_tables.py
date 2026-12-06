@@ -1,7 +1,7 @@
 """
 Loads the video_likes and youtube_comments_cleaned datasets to the duckdb database.
 
-Run once.
+Runs the YouTube API, comment sentiment NLP model, title style NLP model, and loads tables.
 """
 
 import duckdb
@@ -10,7 +10,7 @@ from nlp_model_title_style import video_title_styles_df
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-youtube_comments_cleaned_path = ROOT_DIR / "data" / "youtube_comments_cleaned.csv"
+youtube_comments_cleaned_path = ROOT_DIR / "data" / "youtube_comments_with_nlp.csv"
 duckdb_database_path = ROOT_DIR / "data" / "analytics.duckdb"
 
 def load_all_tables():
