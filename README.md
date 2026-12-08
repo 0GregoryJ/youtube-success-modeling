@@ -71,7 +71,15 @@ Figures are saved in [`outputs/figures/`](outputs/figures/).
 
 - Adding `channel_id` cuts RMSE from about 17.9 to 14.3 (R² 0.31 to 0.56), even though only 38% of test videos come from a channel seen in training. Much of the remaining variance is who posted the video.
 
-More figures (target distribution, categories, timing, correlations, predictions) are in the same folder.
+**Views and dollar value.** A second CatBoost model predicts `log10(views)` (test R² about 0.27, typical error about 5x). We change one decision at a time and convert the change in predicted views to revenue using YouTube RPM: $2.30 per 1,000 long-form views ([AIR Media-Tech, 300 channels](https://air.io/en/air-data-findings/youtube-monetization-statistics-2026)) and about $0.18 per 1,000 Shorts views ([Virev](https://virev.ai/blog/how-much-does-youtube-pay-per-view), [AIR Media-Tech](https://air.io/en/air-data-findings/youtube-shorts-rpm-vs-long-form-how-much-do-shorts-earn-in-2026)).
+
+![Dollar value of decisions](outputs/figures/11_decision_dollar_value.png)
+
+- For a typical video (about 650k views, about $1,500 of long-form revenue): posting on Sunday vs Monday is worth about +$190, "how to" in the title about +$90, a number in the title about +$57, and an exclamation mark about -$44.
+- A Short is predicted to get about 3x the views of a 10-minute video, but a Short view pays about 8% as much, so it earns about $1,100 less unless it gets 12.8x the views.
+- These are rough, observational estimates; RPM varies a lot by niche and audience.
+
+More figures (target distribution, categories, timing, correlations, predictions, views model) are in the same folder.
 
 ## Repo Structure
 
@@ -101,7 +109,7 @@ More figures (target distribution, categories, timing, correlations, predictions
 ```
 
 ## Caveats
-- **Observational only.** Feature importance and partial dependence describe the model, not cause and effect.
+- **Observational only.** Feature importance, partial dependence and the dollar estimates describe the model, not cause and effect. RPM figures are third-party averages, not this dataset's actual revenue.
 - **Small, biased sample.** About 4,200 videos from about 1,300 channels, all of which have comments in the Kaggle dataset. Education and News make up about 70% of them.
 - **Success score depends on video age.** Views and likes are cumulative, and video ages fall into two clusters (likely separate collection periods). Age is approximated from the newest upload, not the real collection date.
 - **Hidden or removed data.** Videos with deleted, private or hidden-count stats are dropped or have missing values.
