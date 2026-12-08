@@ -11,24 +11,21 @@ from transformers import pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
 
+from get_data import video_stats_df
+
 # Title clustering config
 N_CLUSTERS = 6
-RANDOM_STATE = 42
+RANDOM_STATE = 342
 BATCH_SIZE = 32
 EMOTION_MODEL = "j-hartmann/emotion-english-distilroberta-base"
 
-# Get base data
-ROOT_DIR = Path(__file__).resolve().parent.parent
-base_data_file = ROOT_DIR / "data" / "youtube_comments_cleaned.csv"
-base_data = pd.read_csv(base_data_file)
-
-# 1. Keep only video_id and video_title, one nonempty title per video
+# Get base data: video titles come from the YouTube API (get_data.py)
 base_data = (
-    base_data[['VideoID', 'VideoTitle']]
-    .rename(columns={'VideoID': 'video_id'})
-    .rename(columns={'VideoTitle': 'video_title'})
+    video_stats_df[['VideoID', 'title']]
+    .rename(columns={'VideoID': 'video_id', 'title': 'video_title'})
 )
 
+# 1. Keep one nonempty title per video
 videos = (
     base_data
     .dropna(subset=["video_id", "video_title"])
