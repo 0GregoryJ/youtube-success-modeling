@@ -29,6 +29,10 @@ The typical video here has about 1,000 views, worth about $2.30. Estimated value
 
 A Short view pays about 8% of a long-form view, so a Short needs about 12.8x the views to break even.
 
+![Median views and revenue by video length](outputs/figures/10_duration_curve.png)
+
+Using actual views by video length, 10 to 20 minute videos have the highest median views (about 2,300, versus about 460 at 1 to 3 minutes). That is about $5,300 per 1,000 videos, versus about $1,100 at 1 to 3 minutes. This is descriptive and not adjusted for category or age.
+
 ### 2. How do comments change with popularity? (`notebooks/youtube_comments_NLP.ipynb`)
 
 A GRU trained on 500,000 labeled comments classifies each comment as Negative, Neutral or Positive (68% accuracy; a TF-IDF + logistic regression baseline scores 69%). It scores each video's sampled comments (up to 100). The results below use the 588 videos with at least 20 sampled comments.
