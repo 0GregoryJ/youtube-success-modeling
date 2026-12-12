@@ -75,6 +75,7 @@ pip install -r requirements.txt   # Python 3.14 was used
 **Views model**
 - **Target and inputs:** `log10(views)` from publish-time information only: category, duration, title features and style, posting weekday and hour (UTC). Video age is a control only. Comments and likes are excluded, and `channel_id` is used only in a comparison model.
 - **Models:** a mean baseline, Ridge, Random Forest (300 trees) and CatBoost (600 iterations, depth 6, early stopping, averaged over 5 seeds). Evaluation is on a random 20% test split.
+- **Without video age:** every model is refit without `video_age_days`, since it is not known or chosen at publish time (R² for Random Forest falls from 0.41 to 0.34, but the top features and decision effects hold; `outputs/figures/12_without_video_age.png`).
 - **Importance and dollars:** permutation importance on the test set. Each decision is then changed on its own in the CatBoost predictions, and the change in views times the RPM gives the dollar value.
 
 **Comment sentiment model**
